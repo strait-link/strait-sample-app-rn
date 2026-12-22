@@ -1,13 +1,13 @@
 /**
  * Strait Link — a debuggable "customer" app for testing every deep-link case.
- * It integrates Strait only through the public SDK (@strait/sdk-react-native),
+ * It integrates Strait only through the public SDK (@straitlink/react-native),
  * the same way any app would. See README.md.
  */
 import React from 'react';
 import { StatusBar } from 'react-native';
 import { DarkTheme, DefaultTheme, NavigationContainer, type Theme } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import type { LinkEvent } from '@strait/sdk-react-native';
+import type { LinkEvent } from '@straitlink/react-native';
 import { navRef, type Stack } from './src/nav';
 import { routeFor } from './src/routes';
 import { StoreProvider } from './src/store';
