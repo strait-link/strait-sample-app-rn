@@ -1,7 +1,7 @@
 # Strait Link — deep-link test app
 
 A small "customer" app used to prove every way a Strait link can open an app.
-It integrates Strait **only through the public SDK** (`@strait/sdk-react-native`),
+It integrates Strait **only through the public SDK** (`@straitlink/react-native`),
 exactly as any other app would.
 
 - **Home = checklist.** Each row is one scenario (tap from Messages with the app
@@ -25,7 +25,7 @@ Package `com.straitlink.app` · scheme `straitlink://` · verified link host
 ```ts
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { PlayInstallReferrer } from 'react-native-play-install-referrer';
-import { createStrait, fromPlayInstallReferrer } from '@strait/sdk-react-native';
+import { createStrait, fromPlayInstallReferrer } from '@straitlink/react-native';
 
 const strait = createStrait({
   publishableKey: 'st_pub_live_…',            // Dashboard → Get started
@@ -41,19 +41,13 @@ See `src/store.tsx` (setup) and `App.tsx` (routing).
 
 ## Build
 
-This repo sits next to the SDK in the Strait workspace and installs it from the
-local folder as a real package copy (`.npmrc` → `install-links=true`):
-
-```
-strait/
-├─ sdk-react-native/
-└─ samples/AcmeStrait/   ← this app
-```
+The SDK comes from npm (`@straitlink/react-native`, pinned), so a fresh clone builds on its own:
 
 ```bash
 npm install
-npm run sdk:refresh      # after changing the SDK: re-copies it AND clears the
-                         # cached release bundle (Gradle doesn't track node_modules)
+npm run sdk:refresh      # optional, inside the Strait workspace: swap in the local
+                         # ../../sdk-react-native copy (unreleased SDK changes) and clear
+                         # the cached release bundle (Gradle doesn't track node_modules)
 npm test                 # routing + checklist logic + a real render
 npm run build:release    # android/app/build/outputs/apk/release/app-release.apk
 cd android && ./gradlew bundleRelease   # .aab for Google Play

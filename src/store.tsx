@@ -1,7 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { PlayInstallReferrer } from 'react-native-play-install-referrer';
-import { createStrait, fromPlayInstallReferrer, type Strait, type LinkEvent } from '@strait/sdk-react-native';
+import { createStrait, fromPlayInstallReferrer, type Strait, type LinkEvent } from '@straitlink/react-native';
 import { DEFAULT_ENDPOINT, DEFAULT_PUBLISHABLE_KEY } from './config';
 import { itemForEvent, type ItemId, type Results } from './checklist';
 

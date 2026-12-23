@@ -1,4 +1,4 @@
-import type { LinkEvent } from '@strait/sdk-react-native';
+import type { LinkEvent } from '@straitlink/react-native';
 
 export type ItemId =
   | 'msg_closed' | 'msg_background' | 'msg_foreground'
@@ -99,7 +99,7 @@ export function itemForEvent(e: LinkEvent): ItemId | null {
 }
 
 export function describeEvent(e: LinkEvent): string {
-  const how = { app_link: 'verified link', custom_scheme: 'Chrome hand-off', install_referrer: 'Play install referrer', fingerprint: 'fingerprint' }[e.route];
+  const how = { app_link: 'verified link', custom_scheme: 'Chrome hand-off', install_referrer: 'Play install referrer', fingerprint: 'fingerprint', clipboard: 'iPhone clipboard boost' }[e.route];
   const state = { closed: 'app was closed', background: 'app was in background', foreground: 'app was on screen' }[e.appState];
   return `${how} · ${state} · ${e.matched ? e.path ?? e.url : `not matched (${e.reason})`} · ${e.ms} ms`;
 }
