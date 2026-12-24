@@ -21,7 +21,7 @@ export function OpeningOverlay() {
 }
 
 const st = StyleSheet.create({
-  wrap: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center' },
+  wrap: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center' },
   card: { borderRadius: 16, paddingVertical: 22, paddingHorizontal: 28, alignItems: 'center', gap: 12, borderWidth: 1 },
   text: { fontSize: 16, fontWeight: '600' },
 });

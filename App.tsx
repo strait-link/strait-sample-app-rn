@@ -78,7 +78,7 @@ export default function App(): React.JSX.Element {
   };
   return (
     <StoreProvider onLink={handleLink}>
-      <StatusBar barStyle={dark ? 'light-content' : 'dark-content'} backgroundColor={C.card} />
+      <StatusBar barStyle={dark ? 'light-content' : 'dark-content'} />
       <NavigationContainer
         ref={navRef}
         theme={navTheme}

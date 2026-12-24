@@ -20,3 +20,49 @@ jobs:
       - run: npx tsc --noEmit
       - run: npm run lint
       - run: npx jest --ci
+
+  # Release builds for real on both platforms (RN 0.88 runs only the New Architecture), so an SDK or React Native
+  # bump that stops compiling or bundling fails here.
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      # JDK 17 pinned: newer JDKs print a warning during CMake configure that fails the Android build.
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Release build (JS bundled)
+        working-directory: android
+        run: ./gradlew assembleRelease --no-daemon
+
+  ios:
+    # macos-15 has the larger runner pool and still ships Xcode 26 (strait-sdk-react-native #53, #54).
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - name: Select the newest Xcode 26
+        run: |
+          XC=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)
+          sudo xcode-select -s "$XC"
+          xcodebuild -version
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: pod install
+        working-directory: ios
+      - name: Release build for the Simulator (JS bundled)
+        working-directory: ios
+        run: |
+          xcodebuild -workspace AcmeStrait.xcworkspace -scheme AcmeStrait -configuration Release \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO -quiet

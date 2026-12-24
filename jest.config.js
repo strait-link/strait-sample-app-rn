@@ -1,5 +1,5 @@
 module.exports = {
-  preset: 'react-native',
+  preset: '@react-native/jest-preset',
   setupFiles: ['./jest.setup.js'],
   // Metro resolves the SDK's "react-native" entry; make Jest match it.
   moduleNameMapper: {
