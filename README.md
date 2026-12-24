@@ -69,6 +69,13 @@ Messages-style and Chrome taps, expired and unknown links, app **not installed**
 (store mode → Google Play; auto mode with an unlisted app → the website), and
 reinstall. Deferred-after-install needs a real Google Play install.
 
+## React Native 0.88 (24 Dec 2026)
+
+React Native 0.88.2, React 19.3, New Architecture only. The native projects follow the 0.88 template: Gradle 9.4,
+compile SDK 37, and a Swift `SceneDelegate` on iOS that hands links to React Native. CI builds a release for both
+platforms. On an Android 15 emulator: links opened with the app closed, in the background and on screen, the
+login-gated order and the expired link all landed on the right screen.
+
 ## Verified on a real phone (Android 16, 2026-10-02)
 
 12 of 14 checklist rows pass: Messages-style taps (closed / background / on
